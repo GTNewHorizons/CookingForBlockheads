@@ -584,7 +584,7 @@ public class TileOven extends TileEntity implements ISidedInventory, IKitchenSme
         for (int slot : inputSlots) {
             ItemStack slotStack = getStackInSlot(slot);
             if (slotStack != null) {
-                if (slotStack.isItemEqual(slotStack)) {
+                if (slotStack.isItemEqual(itemStack) && ItemStack.areItemStackTagsEqual(slotStack, itemStack)) {
                     int spaceLeft = Math.min(itemStack.stackSize, slotStack.getMaxStackSize() - slotStack.stackSize);
                     if (spaceLeft > 0) {
                         slotStack.stackSize += spaceLeft;
