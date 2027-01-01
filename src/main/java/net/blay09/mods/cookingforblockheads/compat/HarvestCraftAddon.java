@@ -39,7 +39,7 @@ public class HarvestCraftAddon {
             for (int slot : inputSlots) {
                 ItemStack slotStack = inventory.getStackInSlot(slot);
                 if (slotStack != null) {
-                    if (slotStack.isItemEqual(slotStack)) {
+                    if (slotStack.isItemEqual(itemStack) && ItemStack.areItemStackTagsEqual(slotStack, itemStack)) {
                         int spaceLeft = Math
                                 .min(itemStack.stackSize, slotStack.getMaxStackSize() - slotStack.stackSize);
                         if (spaceLeft > 0) {
